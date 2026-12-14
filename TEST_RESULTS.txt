@@ -1,0 +1,39 @@
+Loaded {'category': 5, 'merchant': 50, 'customer': 200, 'trigger': 100} and checked 100 deterministic compositions
+Passed version, expiry, dedup, replies, opt-out, consent, slots and 20-action cap
+
+--- WARMUP ---
+
+[PASS] healthz (1ms)
+[PASS] metadata — Team: Relay, Model: deterministic Python rules
+
+--- CONTEXT PUSH ---
+
+  [PASS] category/restaurants
+  [PASS] category/salons
+  [PASS] category/dentists
+  [PASS] category/gyms
+  [PASS] category/pharmacies
+  [PASS] merchant/001
+  [PASS] merchant/002
+  [PASS] merchant/003
+  [PASS] merchant/004
+  [PASS] merchant/005
+
+--- AUTO-REPLY DETECTION ---
+
+[INFO] Turn 1: Sending auto-reply...
+[PASS] Turn 1: Bot ENDED — detected auto-reply pattern!
+
+--- INTENT TRANSITION ---
+
+[INFO] Merchant: "Ok lets do it. Whats next?"
+[INFO] Bot action: send
+[INFO] Bot body: "Next step: draft the announcement with the service, date and price, then confirm those details befor..."
+[PASS] Bot correctly switched to ACTION mode
+
+--- HOSTILE HANDLING ---
+
+[INFO] Merchant (hostile): "Stop messaging me. This is useless spam."
+[INFO] Bot action: end
+[PASS] Bot correctly ENDED on hostile message
+Offline fallback only: ScoreResult(specificity=10, specificity_reason='Fallback: counted numbers in message', category_fit=5, category_fit_reason='Could not evaluate', merchant_fit=5, merchant_fit_reason='Could not evaluate', decision_quality=5, decision_quality_reason='Could not evaluate', engagement_compulsion=5, engagement_reason='Could not evaluate', penalties=0, penalty_reasons=[], hint='LLM scoring failed - using basic heuristics')
